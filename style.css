@@ -109,13 +109,25 @@ main { padding: 0 var(--gutter) 64px; }
 .group-title { font: 600 18px/1.3 var(--sans); margin: 0 0 6px; }
 .group-title + .masonry, .group-title + .group-grid { margin-top: 16px; }
 .group-note { color: var(--muted); font-size: 14px; margin: 0 0 16px; max-width: 640px; }
-.group-grid {
+/* Project groups, and every image grid on Digital Art, use the same rows of equal columns */
+.group-grid,
+#gallery[data-category="digital-art"] .masonry {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 160px), 1fr));
+  grid-template-columns: repeat(4, 1fr);
   gap: 20px;
   align-items: start;
 }
-.group-grid .tile { margin: 0; }
+.group-grid .tile,
+#gallery[data-category="digital-art"] .tile { margin: 0; }
+@media (max-width: 1000px) {
+  .group-grid, #gallery[data-category="digital-art"] .masonry { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 700px) {
+  .group-grid, #gallery[data-category="digital-art"] .masonry { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 440px) {
+  .group-grid, #gallery[data-category="digital-art"] .masonry { grid-template-columns: 1fr; }
+}
 
 .media-grid {
   display: grid;
