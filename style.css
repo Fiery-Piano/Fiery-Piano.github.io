@@ -104,6 +104,17 @@ main { padding: 0 var(--gutter) 64px; }
 .tile img { width: 100%; height: auto; background: var(--surface); }
 .caption { font-size: 13px; color: var(--muted); margin-top: 6px; }
 
+.group { margin-bottom: 40px; }
+.group-title { font: 400 26px/1.2 var(--serif); margin: 0 0 6px; }
+.group-note { color: var(--muted); font-size: 14px; margin: 0 0 16px; max-width: 640px; }
+.group-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 160px), 1fr));
+  gap: 20px;
+  align-items: start;
+}
+.group-grid .tile { margin: 0; }
+
 .media-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr));

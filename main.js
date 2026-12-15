@@ -49,10 +49,21 @@
       const wrap = el('section', { class: 'section' });
       if (section.title) wrap.append(el('h2', { class: 'section-title', text: section.title }));
 
-      // Videos, PDFs and animated GIFs sit in a wide grid; still images in a masonry grid
+      // Videos, PDFs and animated GIFs sit in a wide grid; project groups each get a row;
+      // remaining still images go in a masonry grid
       const isWide = (i) => i.type !== 'image' || i.src.endsWith('.gif');
       const wide = section.items.filter(isWide);
-      const stills = section.items.filter((i) => !isWide(i));
+      const stills = section.items.filter((i) => !isWide(i) && !i.group);
+
+      const addTile = (grid, item) => {
+        const index = lightboxItems.push(item) - 1;
+        const img = el('img', { src: item.thumb, alt: item.title || '', loading: 'lazy' });
+        if (item.w && item.h) { img.width = item.w; img.height = item.h; }
+        const tile = el('button', { class: 'tile', type: 'button', 'aria-label': 'View ' + (item.title || 'image') }, [img]);
+        if (item.title) tile.append(el('div', { class: 'caption', text: item.title }));
+        tile.addEventListener('click', () => openLightbox(index));
+        grid.append(tile);
+      };
 
       if (wide.length) {
         const grid = el('div', { class: 'media-grid' });
@@ -74,17 +85,18 @@
         wrap.append(grid);
       }
 
+      for (const group of section.groups || []) {
+        const box = el('div', { class: 'group' }, [el('h3', { class: 'group-title', text: group.title })]);
+        if (group.note) box.append(el('p', { class: 'group-note', text: group.note }));
+        const grid = el('div', { class: 'group-grid' });
+        for (const item of section.items.filter((i) => i.group === group.id)) addTile(grid, item);
+        box.append(grid);
+        wrap.append(box);
+      }
+
       if (stills.length) {
         const grid = el('div', { class: 'masonry' });
-        for (const item of stills) {
-          const index = lightboxItems.push(item) - 1;
-          const img = el('img', { src: item.thumb, alt: item.title || '', loading: 'lazy' });
-          if (item.w && item.h) { img.width = item.w; img.height = item.h; }
-          const tile = el('button', { class: 'tile', type: 'button', 'aria-label': 'View ' + (item.title || 'image') }, [img]);
-          if (item.title) tile.append(el('div', { class: 'caption', text: item.title }));
-          tile.addEventListener('click', () => openLightbox(index));
-          grid.append(tile);
-        }
+        for (const item of stills) addTile(grid, item);
         wrap.append(grid);
       }
       gallery.append(wrap);

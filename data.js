@@ -5,6 +5,18 @@ window.PORTFOLIO = [
         "sections":  [
                          {
                              "title":  "2D Works",
+                             "groups":  [
+                                            {
+                                                "id":  "greek",
+                                                "title":  "Greek Mythology Character Designs",
+                                                "note":  ""
+                                            },
+                                            {
+                                                "id":  "nocturn",
+                                                "title":  "Nocturn and the Unseen Dream",
+                                                "note":  "Character designs for the video game Nocturn and the Unseen Dream by MIITRIN."
+                                            }
+                                        ],
                              "items":  [
                                            {
                                                "type":  "pdf",
@@ -21,19 +33,12 @@ window.PORTFOLIO = [
                                            },
                                            {
                                                "type":  "image",
-                                               "src":  "media/digital-art-2d-works/concept-art-for-fan-script.jpg",
-                                               "thumb":  "media/digital-art-2d-works/concept-art-for-fan-script-thumb.jpg",
-                                               "w":  2000,
-                                               "h":  1000,
-                                               "title":  "Concept Art for a Fan Script"
-                                           },
-                                           {
-                                               "type":  "image",
                                                "src":  "media/digital-art-2d-works/hermes-cd.jpg",
                                                "thumb":  "media/digital-art-2d-works/hermes-cd-thumb.jpg",
                                                "w":  1545,
                                                "h":  2000,
-                                               "title":  "Hermes: Character Design"
+                                               "title":  "Hermes",
+                                               "group":  "greek"
                                            },
                                            {
                                                "type":  "image",
@@ -41,7 +46,8 @@ window.PORTFOLIO = [
                                                "thumb":  "media/digital-art-2d-works/img-0186-thumb.jpg",
                                                "w":  837,
                                                "h":  2000,
-                                               "title":  ""
+                                               "title":  "",
+                                               "group":  "nocturn"
                                            },
                                            {
                                                "type":  "image",
@@ -49,7 +55,8 @@ window.PORTFOLIO = [
                                                "thumb":  "media/digital-art-2d-works/img-0187-thumb.jpg",
                                                "w":  837,
                                                "h":  2000,
-                                               "title":  ""
+                                               "title":  "",
+                                               "group":  "nocturn"
                                            },
                                            {
                                                "type":  "image",
@@ -57,7 +64,8 @@ window.PORTFOLIO = [
                                                "thumb":  "media/digital-art-2d-works/img-0188-thumb.jpg",
                                                "w":  837,
                                                "h":  2000,
-                                               "title":  ""
+                                               "title":  "",
+                                               "group":  "nocturn"
                                            },
                                            {
                                                "type":  "image",
@@ -89,7 +97,8 @@ window.PORTFOLIO = [
                                                "thumb":  "media/digital-art-2d-works/midas-cd-thumb.jpg",
                                                "w":  1545,
                                                "h":  2000,
-                                               "title":  "Midas: Character Design"
+                                               "title":  "Midas",
+                                               "group":  "greek"
                                            },
                                            {
                                                "type":  "image",
@@ -97,7 +106,8 @@ window.PORTFOLIO = [
                                                "thumb":  "media/digital-art-2d-works/phaeton-cd-thumb.jpg",
                                                "w":  1545,
                                                "h":  2000,
-                                               "title":  "Phaeton: Character Design"
+                                               "title":  "Phaeton",
+                                               "group":  "greek"
                                            },
                                            {
                                                "type":  "image",
@@ -113,12 +123,16 @@ window.PORTFOLIO = [
                                                "thumb":  "media/digital-art-2d-works/zeus-cd-thumb.jpg",
                                                "w":  1545,
                                                "h":  2000,
-                                               "title":  "Zeus: Character Design"
+                                               "title":  "Zeus",
+                                               "group":  "greek"
                                            }
                                        ]
                          },
                          {
                              "title":  "3D Works",
+                             "groups":  [
+
+                                        ],
                              "items":  [
                                            {
                                                "type":  "video",
@@ -238,6 +252,9 @@ window.PORTFOLIO = [
                          },
                          {
                              "title":  "Graphic Design",
+                             "groups":  [
+
+                                        ],
                              "items":  [
                                            {
                                                "type":  "image",
@@ -289,6 +306,9 @@ window.PORTFOLIO = [
         "sections":  [
                          {
                              "title":  "",
+                             "groups":  [
+
+                                        ],
                              "items":  [
                                            {
                                                "type":  "image",
@@ -364,6 +384,9 @@ window.PORTFOLIO = [
         "sections":  [
                          {
                              "title":  "Class Work",
+                             "groups":  [
+
+                                        ],
                              "items":  [
                                            {
                                                "type":  "image",
@@ -481,6 +504,9 @@ window.PORTFOLIO = [
                          },
                          {
                              "title":  "Personal Work",
+                             "groups":  [
+
+                                        ],
                              "items":  [
                                            {
                                                "type":  "image",
@@ -580,6 +606,9 @@ window.PORTFOLIO = [
         "sections":  [
                          {
                              "title":  "",
+                             "groups":  [
+
+                                        ],
                              "items":  [
                                            {
                                                "type":  "video",
