@@ -60,7 +60,6 @@
         const img = el('img', { src: item.thumb, alt: item.title || '', loading: 'lazy' });
         if (item.w && item.h) { img.width = item.w; img.height = item.h; }
         const tile = el('button', { class: 'tile', type: 'button', 'aria-label': 'View ' + (item.title || 'image') }, [img]);
-        if (item.title) tile.append(el('div', { class: 'caption', text: item.title }));
         tile.addEventListener('click', () => openLightbox(index));
         grid.append(tile);
       };
@@ -78,9 +77,7 @@
           } else {
             body = el('img', { src: item.src, alt: item.title || '', loading: 'lazy' });
           }
-          const fig = el('figure', { style: 'margin:0' }, [body]);
-          if (item.title && item.type !== 'pdf') fig.append(el('figcaption', { class: 'caption', text: item.title }));
-          grid.append(fig);
+          grid.append(el('figure', { style: 'margin:0' }, [body]));
         }
         wrap.append(grid);
       }
@@ -97,21 +94,24 @@
       if (stills.length) {
         const grid = el('div', { class: 'masonry' });
         for (const item of stills) addTile(grid, item);
-        wrap.append(grid);
+        if (section.groups && section.groups.length) {
+          wrap.append(el('div', { class: 'group' }, [el('h3', { class: 'group-title', text: 'Miscellaneous' }), grid]));
+        } else {
+          wrap.append(grid);
+        }
       }
       gallery.append(wrap);
     }
   }
 
   // Lightbox
-  let lb, lbImg, lbCap, current = 0;
+  let lb, lbImg, current = 0;
   function buildLightbox() {
     lbImg = el('img', { alt: '' });
-    lbCap = el('div', { class: 'lb-caption' });
     const close = el('button', { class: 'lb-btn lb-close', 'aria-label': 'Close', text: '×' });
     const prev = el('button', { class: 'lb-btn lb-prev', 'aria-label': 'Previous', text: '‹' });
     const next = el('button', { class: 'lb-btn lb-next', 'aria-label': 'Next', text: '›' });
-    lb = el('div', { class: 'lightbox', role: 'dialog', 'aria-modal': 'true' }, [close, prev, lbImg, lbCap, next]);
+    lb = el('div', { class: 'lightbox', role: 'dialog', 'aria-modal': 'true' }, [close, prev, lbImg, next]);
     close.addEventListener('click', closeLightbox);
     prev.addEventListener('click', () => show(current - 1));
     next.addEventListener('click', () => show(current + 1));
@@ -138,7 +138,6 @@
     const item = lightboxItems[current];
     lbImg.src = item.src;
     lbImg.alt = item.title || '';
-    lbCap.textContent = item.title || '';
   }
   function openLightbox(i) {
     if (!lb) buildLightbox();

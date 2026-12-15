@@ -8,8 +8,8 @@ window.PORTFOLIO = [
                              "groups":  [
                                             {
                                                 "id":  "greek",
-                                                "title":  "Greek Mythology Character Designs",
-                                                "note":  ""
+                                                "title":  "Metamorphoses",
+                                                "note":  "Character designs for Mary Zimmerman's play Metamorphoses."
                                             },
                                             {
                                                 "id":  "nocturn",

@@ -79,14 +79,14 @@ main { padding: 0 var(--gutter) 64px; }
 /* Gallery sections */
 .section { margin-bottom: 64px; }
 .section-title {
-  font-size: 13px;
-  font-weight: 500;
-  letter-spacing: 0.08em;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--muted);
-  padding-bottom: 10px;
-  border-bottom: 1px solid var(--line);
-  margin: 0 0 24px;
+  color: var(--ink);
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--ink);
+  margin: 0 0 32px;
 }
 .masonry { columns: 3 280px; column-gap: 20px; }
 .tile {
@@ -104,8 +104,10 @@ main { padding: 0 var(--gutter) 64px; }
 .tile img { width: 100%; height: auto; background: var(--surface); }
 .caption { font-size: 13px; color: var(--muted); margin-top: 6px; }
 
-.group { margin-bottom: 40px; }
-.group-title { font: 400 26px/1.2 var(--serif); margin: 0 0 6px; }
+.group { margin-bottom: 48px; }
+.group + .group { padding-top: 32px; border-top: 1px solid var(--line); }
+.group-title { font: 600 18px/1.3 var(--sans); margin: 0 0 6px; }
+.group-title + .masonry, .group-title + .group-grid { margin-top: 16px; }
 .group-note { color: var(--muted); font-size: 14px; margin: 0 0 16px; max-width: 640px; }
 .group-grid {
   display: grid;
@@ -163,7 +165,6 @@ main { padding: 0 var(--gutter) 64px; }
 }
 .lightbox.open { display: flex; }
 .lightbox img { max-width: 100%; max-height: calc(100vh - 120px); object-fit: contain; }
-.lightbox .lb-caption { color: #cfcac2; font-size: 14px; margin-top: 12px; min-height: 1.4em; }
 .lb-btn {
   position: absolute;
   background: none;
