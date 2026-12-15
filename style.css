@@ -55,11 +55,14 @@ main { padding: 0 var(--gutter) 64px; }
 .placeholder { font-style: italic; opacity: 0.75; }
 
 /* Home category cards */
+/* Four cards always span the full width: one row on desktop, 2x2 on tablets, stacked on phones */
 .cards {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  grid-template-columns: repeat(4, 1fr);
   gap: 24px;
 }
+@media (max-width: 900px) { .cards { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 500px) { .cards { grid-template-columns: 1fr; } }
 .card { text-decoration: none; }
 .card-media {
   aspect-ratio: 4 / 5;
